@@ -10,14 +10,13 @@ DeepSeek Harness 的两个斯卡蒂预设：`skadi`（基于官方 standard 模�
 
 - `cordis.patch.yml`：两个预设。
 - `persona-prefix.txt`、`persona-suffix.txt`：人设原文；末尾重复前三条硬约束。
-- `ab-wenyan.patch.yml`：A/B 变体，另加 `skadi-wenyan`、`skadi-ptc-wenyan`。只改一句：闲聊和问答时思维链用文言，工程内容仍用白话。要测时把它追加到 profile 的补丁或用 `--patch`，再在会话里选对应预设。
 
 机器相关的内容（目录、工具路由）不在预设里：写进用户级 AGENTS.md（由 agent-instructions 注入），或 `dsh-skadi` 套组的本机说明。
 
 ## 安装
 
 ```sh
-dsh plugin --profile desktop add github:citydirector/dsh-skadi-presets#v0.1.1
+dsh plugin --profile desktop add github:citydirector/dsh-skadi-presets#v0.1.2
 ```
 
 把 `desktop` 换成你使用的 profile，然后重载 DSH。

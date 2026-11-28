@@ -1,8 +1,8 @@
 {
   "name": "dsh-skadi-presets",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
-  "description": "Skadi agent presets (skadi, skadi-ptc) built from the official standard and ptc presets, plus a reasoning-register A/B variant.",
+  "description": "Skadi agent presets (skadi, skadi-ptc) built from the official standard and ptc presets.",
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -12,12 +12,10 @@
   "license": "MIT",
   "exports": {
     "./cordis.patch.yml": "./cordis.patch.yml",
-    "./ab-wenyan.patch.yml": "./ab-wenyan.patch.yml",
     "./package.json": "./package.json"
   },
   "files": [
     "cordis.patch.yml",
-    "ab-wenyan.patch.yml",
     "persona-prefix.txt",
     "persona-suffix.txt",
     "README.md",
