@@ -1,6 +1,6 @@
 {
   "name": "dsh-skadi-presets",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "type": "module",
   "description": "Skadi agent presets (skadi, skadi-ptc) built from the official standard and ptc presets.",
   "keywords": [

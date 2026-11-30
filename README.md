@@ -18,7 +18,7 @@ Machine-specific content (directories, tool routing) is not in the presets. Put 
 ## Install
 
 ```sh
-dsh plugin --profile desktop add github:citydirector/dsh-skadi-presets#v0.1.2
+dsh plugin --profile desktop add github:citydirector/dsh-skadi-presets#v0.1.3
 ```
 
 Replace `desktop` with the profile you use, then reload DSH.
