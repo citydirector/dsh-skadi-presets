@@ -1,7 +1,8 @@
 # Skadi presets: two `@deepseek-ai/dsh-agent-preset` rows built from the
-# official `standard` and `ptc` presets of DSH 0.2.3-alpha.2. Only the persona
-# differs from the official rows; checks, records and guards live in separate
-# skadi-* plugins, so these presets work with or without them.
+# official `standard` and `ptc` presets of DSH 0.3.0-rc.1 (the rows have not
+# changed since 0.2.3-alpha.3). Only the persona, the display name and the
+# roster order differ from the official rows; checks, records and guards live
+# in the dsh-skadi suite, so these presets work with or without it.
 
 - insert:
     - id: preset-skadi
@@ -106,9 +107,12 @@
           - id: skill-filesystem
             name: '@deepseek-ai/dsh-skill-filesystem'
             config:
-              # The official skills ship inside @deepseek-ai/dsh-agent-preset, which is
-              # resolved from the running dsh install rather than from this package.
-              customSkillDirs: !!js "(() => { const { createRequire } = process.getBuiltinModule('node:module'); const path = process.getBuiltinModule('node:path'); try { return [path.join(path.dirname(createRequire(process.argv[1]).resolve('@deepseek-ai/dsh-agent-preset/package.json')), 'skills')] } catch { return [] } })()"
+              # Same expression as the official rows: `baseUrl` is the composition
+              # tree's resolution base, which bundle-layer rows share with the
+              # official presets, so the official skills resolve from the running
+              # dsh install on CLI, Web and Desktop alike.
+              customSkillDirs:
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@deepseek-ai/dsh-agent-preset/package.json')), 'skills')
           - id: tool-skill
             name: '@deepseek-ai/dsh-tool-skill'
           - id: command-goal
@@ -308,9 +312,12 @@
           - id: skill-filesystem
             name: '@deepseek-ai/dsh-skill-filesystem'
             config:
-              # The official skills ship inside @deepseek-ai/dsh-agent-preset, which is
-              # resolved from the running dsh install rather than from this package.
-              customSkillDirs: !!js "(() => { const { createRequire } = process.getBuiltinModule('node:module'); const path = process.getBuiltinModule('node:path'); try { return [path.join(path.dirname(createRequire(process.argv[1]).resolve('@deepseek-ai/dsh-agent-preset/package.json')), 'skills')] } catch { return [] } })()"
+              # Same expression as the official rows: `baseUrl` is the composition
+              # tree's resolution base, which bundle-layer rows share with the
+              # official presets, so the official skills resolve from the running
+              # dsh install on CLI, Web and Desktop alike.
+              customSkillDirs:
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@deepseek-ai/dsh-agent-preset/package.json')), 'skills')
           - id: tool-skill
             name: '@deepseek-ai/dsh-tool-skill'
           - id: command-goal
