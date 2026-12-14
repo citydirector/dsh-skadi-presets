@@ -16,7 +16,7 @@ DeepSeek Harness 的两个斯卡蒂预设：`skadi`（基于官方 standard 模�
 ## 安装
 
 ```sh
-dsh plugin --profile desktop add github:citydirector/dsh-skadi-presets#v0.1.3
+dsh plugin --profile desktop add github:citydirector/dsh-skadi-presets#v0.1.4
 ```
 
 把 `desktop` 换成你使用的 profile，然后重载 DSH。
