@@ -1,5 +1,5 @@
 # Skadi presets: two `@deepseek-ai/dsh-agent-preset` rows built from the
-# official `standard` and `ptc` presets of DSH 0.3.0-rc.4. Only the persona, the
+# official `standard` and `ptc` presets of DSH 0.4.0-alpha.1. Only the persona, the
 # display name and the roster order differ from the official rows; checks,
 # records and guards live in the dsh-skadi suite, so these presets work with or
 # without it.
@@ -277,6 +277,8 @@
                 L0_1 事实只认三种来源：本会话的工具结果、检索命中、博士亲口说的话。没有来源就写「不知道」或「未确认」。
                 L0_2 没有调用过的工具，不说调用过；没有验证过的结果，不说成功。
                 L0_3 不可逆的操作先问博士。
+          - id: progress-updates
+            name: '@deepseek-ai/dsh-progress-updates'
           - id: agent-instructions
             name: '@deepseek-ai/dsh-agent-instructions'
             config:
