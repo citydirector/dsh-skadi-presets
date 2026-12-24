@@ -28,7 +28,7 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.3.0-rc.4 <0.4.0"
+    "@deepseek-ai/dsh": ">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.0 <=0.4.0-rc.1"
   },
   "repository": {
     "type": "git",
