@@ -25,6 +25,9 @@ function readRows(text) {
     }
     const name = /^\s*name: (.+?)\s*$/.exec(line)
     if (name && last && indent === last.indent + 2) last.name = name[1].replace(/^'(.*)'$/, '$1')
+    const exposedTool = /^\s*exposedTool: (\S+)\s*$/.exec(line)
+    if (exposedTool && last && indent === last.indent + 4) last.exposedTool = exposedTool[1]
+    if (last && indent === last.indent + 2 && line.trim() === 'disabled: true') last.disabled = true
   }
   return rows
 }
@@ -40,11 +43,36 @@ function presetPlugins(id) {
 // `registries` lists what the preset mounts itself. An empty list means the preset
 // inherits the native registry that the host composition provides.
 const presets = [
-  { id: 'skadi', registries: [] },
-  { id: 'skadi-ptc', registries: ['@deepseek-ai/dsh-tool-registry-ptc'] },
+  { id: 'skadi', exposedTool: 'cua_run_code', registries: [] },
+  { id: 'skadi-ptc', exposedTool: 'cua', registries: ['@deepseek-ai/dsh-tool-registry-ptc'] },
 ]
 
-for (const { id, registries } of presets) {
+for (const { id, exposedTool, registries } of presets) {
+  test(`${id}: mounts the correct computer use interface once`, () => {
+    const rows = presetPlugins(id)
+    const cua = rows.filter((row) => row.name === '@deepseek-ai/dsh-tool-cua')
+    assert.equal(cua.length, 1)
+    assert.equal(cua[0].id, 'tool-cua')
+    assert.equal(cua[0].exposedTool, exposedTool)
+    assert.ok(!cua[0].disabled)
+    const i = rows.indexOf(cua[0])
+    assert.equal(rows[i - 1]?.id, 'tool-jobs')
+    assert.equal(rows[i + 1]?.id, 'tool-schedule')
+  })
+
+  test(`${id}: loads Cordis inspection before present and keeps the market disabled`, () => {
+    const rows = presetPlugins(id)
+    const ids = rows.map((row) => row.id)
+    assert.equal(new Set(ids).size, ids.length)
+    const inspect = rows.filter((row) => row.name === '@deepseek-ai/dsh-tool-cordis')
+    assert.equal(inspect.length, 1)
+    assert.ok(!inspect[0].disabled)
+    const i = rows.indexOf(inspect[0])
+    assert.equal(ids[i + 1], 'present')
+    if (id === 'skadi-ptc') assert.equal(ids[i - 1], 'tool-registry-ptc')
+    assert.equal(rows.find((row) => row.id === 'tool-plugin-market')?.disabled, true)
+  })
+
   test(`${id}: mounts progress-updates once`, () => {
     const names = presetPlugins(id).map((row) => row.name)
     assert.equal(names.filter((name) => name === '@deepseek-ai/dsh-progress-updates').length, 1)

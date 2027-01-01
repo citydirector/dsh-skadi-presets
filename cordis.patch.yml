@@ -1,8 +1,6 @@
-# Skadi presets: two `@deepseek-ai/dsh-agent-preset` rows built from the
-# official `standard` and `ptc` presets of DSH 0.4.0-alpha.1. Only the persona, the
-# display name and the roster order differ from the official rows; checks,
-# records and guards live in the dsh-skadi suite, so these presets work with or
-# without it.
+# Skadi uses the standard and ptc tool lists from DSH 0.4.1-alpha.2.
+# Keep the plugin market disabled in both modes and load the persona
+# independently of the optional dsh-skadi runtime suite.
 
 - insert:
     - id: preset-skadi
@@ -104,6 +102,10 @@
               sampleOverCapGlobResults: false
           - id: tool-jobs
             name: '@deepseek-ai/dsh-tool-jobs'
+          - id: tool-cua
+            name: '@deepseek-ai/dsh-tool-cua'
+            config:
+              exposedTool: cua_run_code
           - id: tool-schedule
             name: '@deepseek-ai/dsh-tool-schedule'
           - id: skill-filesystem
@@ -299,6 +301,10 @@
               sampleOverCapGlobResults: false
           - id: tool-jobs
             name: '@deepseek-ai/dsh-tool-jobs'
+          - id: tool-cua
+            name: '@deepseek-ai/dsh-tool-cua'
+            config:
+              exposedTool: cua
           - id: tool-schedule
             name: '@deepseek-ai/dsh-tool-schedule'
           - id: skill-filesystem
@@ -383,6 +389,8 @@
               searchTimeoutMs: 60000
           - id: tool-registry-ptc
             name: '@deepseek-ai/dsh-tool-registry-ptc'
+          - id: tool-cordis
+            name: '@deepseek-ai/dsh-tool-cordis'
           - id: present
             name: '@deepseek-ai/dsh-tool-present'
           - id: tool-document

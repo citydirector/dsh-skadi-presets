@@ -1,6 +1,6 @@
 {
   "name": "dsh-skadi-presets",
-  "version": "0.1.6",
+  "version": "0.2.0",
   "type": "module",
   "description": "Skadi agent presets (skadi, skadi-ptc) built from the official standard and ptc presets.",
   "keywords": [
@@ -28,7 +28,7 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.0 <=0.4.0-rc.1"
+    "@deepseek-ai/dsh": ">=0.4.1-alpha.1 <0.5.0-0"
   },
   "repository": {
     "type": "git",
